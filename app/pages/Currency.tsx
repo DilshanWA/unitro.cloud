@@ -293,15 +293,6 @@ export default function Currency() {
       {cacheNotice && <p role='status' className='mt-3 text-xs text-[#f1c48f]'>{cacheNotice}</p>}
       <p className='mt-3 text-[11px] leading-5 text-[#829187]'>
         Indicative mid-market rate for a quick estimate. Your bank or card provider may use a different rate or add fees.{' '}
-        <a
-          href='https://www.exchangerate-api.com'
-          target='_blank'
-          rel='noreferrer'
-          className='text-[#d8f277] underline decoration-[#526746] underline-offset-2'
-        >
-          Rates By Exchange Rate API
-        </a>
-        .
       </p>
     </section>
   )
