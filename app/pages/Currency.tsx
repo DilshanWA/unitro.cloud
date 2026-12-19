@@ -130,7 +130,12 @@ export default function Currency() {
           return
         }
 
-        const response = await fetch('https://open.er-api.com/v6/latest/USD', {
+        const apiUrl = process.env.NEXT_PUBLIC_CURRENCY_API_URL
+        if (!apiUrl) {
+          throw new Error('Currency API URL is not configured.')
+        }
+
+        const response = await fetch(apiUrl, {
           signal: controller.signal,
         })
         if (!response.ok) {
