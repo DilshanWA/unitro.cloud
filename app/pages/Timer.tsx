@@ -1,7 +1,18 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { Metadata } from 'next'
 import { Pause, Play, RotateCcw } from 'lucide-react'
+
+
+export const metadata: Metadata = {
+  title: "Free Timer Tool",
+  description:
+    "Easily manage your time with our free online timer.",
+  alternates: {
+    canonical: "/timer",
+  },
+}
 
 type TimerMode = 'focus' | 'short' | 'long'
 

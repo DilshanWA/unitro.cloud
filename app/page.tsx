@@ -11,6 +11,17 @@ import {
   ArrowLeftRight,
   Banknote
 } from 'lucide-react'
+import { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: "Free Online Tools & Calculators",
+  description:
+    "Free online unit converters, currency converters, calculators and timers for everyday tasks.",
+  alternates: {
+    canonical: "https://unitro.cloud",
+  },
+};
+
 
 const tools = [
   {

@@ -1,7 +1,18 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import { Metadata } from 'next'
 import { ArrowDownUp, TrendingUp } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: "Free Online currency Converter",
+  description:
+    "Convert currencies to any other currency instantly with our free online currency converter.",
+  alternates: {
+    canonical: "/currency",
+  },
+};
+
 
 type RateResponse = {
   result: string

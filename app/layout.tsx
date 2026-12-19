@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { Navbar } from '@/components/Navbar'
+import { Analytics } from "@vercel/analytics/next"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,9 +15,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Unitro — everyday tools, made easy',
-  description: 'Simple, thoughtful tools for splitting bills, converting units, checking currencies, and staying focused.',
-}
+  title: {
+    default: "Unitro - Free Online Tools & Calculators",
+    template: "%s | Unitro",
+  },
+  description:
+    "Free online unit converters, currency converters, calculators and timers for everyday tasks.",
+  metadataBase: new URL("https://unitro.cloud"),
+  openGraph: {
+    title: "Unitro - Free Online Tools",
+    description: "Simple and reliable tools for everyday tasks.",
+    url: "https://unitro.cloud",
+    siteName: "Unitro",
+    type: "website",
+  },
+};
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
@@ -24,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <Navbar />
         {children}
+        <Analytics />
       </body>
     </html>
   );

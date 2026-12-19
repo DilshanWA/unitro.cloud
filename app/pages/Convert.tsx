@@ -1,7 +1,17 @@
 'use client'
 
 import { useState } from 'react'
+import { Metadata } from 'next'
 import { ArrowDownUp, ChevronDown } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: "Free Online Unit Converter",
+  description:
+    "Convert length, weight, temperature and cooking measurements instantly with Unitro's free online unit converter.",
+  alternates: {
+    canonical: "/convert",
+  },
+};
 
 const measurementFactors = {
   Cooking: {

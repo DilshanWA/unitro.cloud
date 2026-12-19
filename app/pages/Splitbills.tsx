@@ -1,7 +1,18 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { Metadata } from 'next'
 import { Check, Copy, Plus, Trash2, UsersRound } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: "Free Split Bill Calculator",
+  description:
+    "Easily split bills with friends and family using our free online bill splitter.",
+  alternates: {
+    canonical: "/split-bill",
+  },
+};
+
 
 type Person = { id: string; name: string }
 type BillItem = { id: string; name: string; amount: string; personIds: string[] }
