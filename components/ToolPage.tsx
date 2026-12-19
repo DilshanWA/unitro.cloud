@@ -23,9 +23,7 @@ export function ToolPage({ eyebrow, title, description, icon: Icon, children }: 
           <Icon size={22} strokeWidth={1.8} />
         </div>
         <div>
-          <p className='text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a2b197]'>{eyebrow}</p>
           <h1 className='mt-1 text-3xl font-semibold tracking-tight text-[#f3f5ec] sm:text-4xl'>{title}</h1>
-          <p className='mt-2 max-w-2xl text-sm leading-6 text-[#a7b5aa] sm:text-base'>{description}</p>
         </div>
       </header>
       {children}
