@@ -1,28 +1,21 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Metadata } from 'next'
 import { Check, Copy, Plus, Trash2, UsersRound } from 'lucide-react'
-
-export const metadata: Metadata = {
-  title: "Free Split Bill Calculator",
-  description:
-    "Easily split bills with friends and family using our free online bill splitter.",
-  alternates: {
-    canonical: "/split-bill",
-  },
-};
-
 
 type Person = { id: string; name: string }
 type BillItem = { id: string; name: string; amount: string; personIds: string[] }
 type SplitMode = 'items' | 'even'
 
-const currencies = ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'INR', 'JPY']
+const currencies = [
+  'USD', 'EUR', 'GBP', 'CAD', 'AUD', 'NZD', 'INR', 'JPY', 'CNY', 'HKD',
+  'SGD', 'KRW', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'CZK', 'HUF', 'TRY',
+  'BRL', 'MXN', 'ZAR', 'AED', 'SAR', 'THB', 'IDR', 'MYR', 'PHP', 'ILS',
+]
 const inputClass =
-  'h-11 w-full rounded-xl border border-[#30453a] bg-[#0d1913] px-3 text-sm text-[#f3f5ec] outline-none transition placeholder:text-[#718177] focus:border-[#a8cb6a]'
+  'h-11 w-full rounded-xl border border-blue-100 bg-white px-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100'
 const subtleButtonClass =
-  'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#30453a] px-3 text-sm font-medium text-[#c5d2c7] transition hover:border-[#66804c] hover:bg-[#19281f] hover:text-[#e3f39b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d8f277]'
+  'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-blue-100 px-3 text-sm font-medium text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500'
 
 export default function Splitbills() {
   const [people, setPeople] = useState<Person[]>([
@@ -138,13 +131,13 @@ export default function Splitbills() {
   return (
     <div className='grid gap-5 lg:grid-cols-[1.25fr_0.75fr]'>
       <section className='space-y-5'>
-        <div className='rounded-[22px] border border-[#293d32] bg-[#101c16] p-5 sm:p-6'>
+        <div className='rounded-[22px] border border-blue-100 bg-white p-5 shadow-[0_8px_28px_rgba(37,99,235,0.05)] sm:p-6'>
           <div className='flex items-center justify-between gap-4'>
             <div>
-              <p className='text-sm font-semibold text-[#eff3e8]'>Who’s at the table?</p>
-              <p className='mt-1 text-xs text-[#99aa9d]'>Add everyone sharing this bill.</p>
+              <p className='text-sm font-semibold text-foreground'>Who’s at the table?</p>
+              <p className='mt-1 text-xs text-slate-500'>Add everyone sharing this bill.</p>
             </div>
-            <UsersRound size={19} className='text-[#d8f277]' />
+            <UsersRound size={19} className='text-blue-600' />
           </div>
           <div className='mt-4 space-y-2'>
             {people.map((person) => (
@@ -169,7 +162,7 @@ export default function Splitbills() {
                   onClick={() => removePerson(person.id)}
                   disabled={people.length <= 1}
                   aria-label={`Remove ${person.name || 'guest'}`}
-                  className='grid h-10 w-10 shrink-0 place-items-center rounded-xl text-[#899b8e] transition hover:bg-[#2b201d] hover:text-[#f0a18d] disabled:cursor-not-allowed disabled:opacity-30'
+                  className='grid h-10 w-10 shrink-0 place-items-center rounded-xl text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-30'
                 >
                   <Trash2 size={16} />
                 </button>
@@ -182,13 +175,13 @@ export default function Splitbills() {
           </button>
         </div>
 
-        <div className='rounded-[22px] border border-[#293d32] bg-[#101c16] p-5 sm:p-6'>
+        <div className='rounded-[22px] border border-blue-100 bg-white p-5 shadow-[0_8px_28px_rgba(37,99,235,0.05)] sm:p-6'>
           <div className='flex flex-wrap items-center justify-between gap-3'>
             <div>
-              <p className='text-sm font-semibold text-[#eff3e8]'>How should we split?</p>
-              <p className='mt-1 text-xs text-[#99aa9d]'>Choose what works for this bill.</p>
+              <p className='text-sm font-semibold text-foreground'>How should we split?</p>
+              <p className='mt-1 text-xs text-slate-500'>Choose what works for this bill.</p>
             </div>
-            <div className='flex rounded-xl border border-[#30453a] bg-[#0d1913] p-1'>
+            <div className='flex rounded-xl border border-blue-100 bg-slate-50 p-1'>
               {([
                 ['items', 'By items'],
                 ['even', 'Even split'],
@@ -203,8 +196,8 @@ export default function Splitbills() {
                   aria-pressed={mode === value}
                   className={`rounded-lg px-3 py-2 text-xs font-medium transition ${
                     mode === value
-                      ? 'bg-[#d8f277] text-[#17210d]'
-                      : 'text-[#aab8ad] hover:text-white'
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'text-slate-600 hover:text-blue-700'
                   }`}
                 >
                   {label}
@@ -215,9 +208,9 @@ export default function Splitbills() {
 
           {mode === 'even' ? (
             <div className='mt-5 max-w-sm'>
-              <label htmlFor='even-total' className='mb-2 block text-xs text-[#aebdb2]'>Bill amount</label>
+              <label htmlFor='even-total' className='mb-2 block text-xs font-medium text-slate-600'>Bill amount</label>
               <div className='relative'>
-                <span className='pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#829187]'>{currency}</span>
+                <span className='pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-500'>{currency}</span>
                 <input
                   id='even-total'
                   type='number'
@@ -232,17 +225,17 @@ export default function Splitbills() {
                   className={`${inputClass} pl-14`}
                 />
               </div>
-              <p className='mt-2 text-xs text-[#839489]'>The bill, tax, and tip will be shared equally.</p>
+              <p className='mt-2 text-xs text-slate-500'>The bill, tax, and tip will be shared equally.</p>
             </div>
           ) : (
             <>
-              <div className='mt-5 hidden grid-cols-[minmax(0,1fr)_112px] gap-3 px-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[#829187] sm:grid'>
+              <div className='mt-5 hidden grid-cols-[minmax(0,1fr)_112px] gap-3 px-1 text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500 sm:grid'>
                 <span>Item and who shared it</span>
                 <span>Amount</span>
               </div>
               <div className='mt-3 space-y-4'>
                 {items.map((item, index) => (
-                  <div key={item.id} className='rounded-2xl border border-[#24372d] bg-[#0d1913] p-3.5'>
+                  <div key={item.id} className='rounded-2xl border border-blue-100 bg-slate-50/80 p-3.5'>
                     <div className='flex gap-2'>
                       <input
                         aria-label={`Item ${index + 1} name`}
@@ -253,7 +246,7 @@ export default function Splitbills() {
                         maxLength={60}
                       />
                       <div className='relative w-28 shrink-0'>
-                        <span className='pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#829187]'>{currency}</span>
+                        <span className='pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-500'>{currency}</span>
                         <input
                           aria-label={`Item ${index + 1} amount`}
                           type='number'
@@ -273,7 +266,7 @@ export default function Splitbills() {
                         }}
                         disabled={items.length <= 1}
                         aria-label={`Remove item ${index + 1}`}
-                        className='grid h-11 w-9 shrink-0 place-items-center rounded-xl text-[#899b8e] transition hover:bg-[#2b201d] hover:text-[#f0a18d] disabled:cursor-not-allowed disabled:opacity-30'
+                        className='grid h-11 w-9 shrink-0 place-items-center rounded-xl text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-30'
                       >
                         <Trash2 size={15} />
                       </button>
@@ -295,8 +288,8 @@ export default function Splitbills() {
                             }
                             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition ${
                               selected
-                                ? 'border-[#a6c76c] bg-[#26351d] text-[#e2f5a8]'
-                                : 'border-[#30453a] text-[#a6b4a8] hover:border-[#6e8455]'
+                                ? 'border-blue-300 bg-blue-50 text-blue-800'
+                                : 'border-blue-100 text-slate-600 hover:border-blue-300'
                             }`}
                           >
                             {selected && <Check size={12} />}
@@ -306,7 +299,7 @@ export default function Splitbills() {
                       })}
                     </div>
                     {item.personIds.length === 0 && (
-                      <p className='mt-2 text-[11px] text-[#829187]'>No one selected — shared equally by everyone.</p>
+                      <p className='mt-2 text-[11px] text-slate-500'>No one selected — shared equally by everyone.</p>
                     )}
                   </div>
                 ))}
@@ -319,51 +312,51 @@ export default function Splitbills() {
           )}
         </div>
 
-        <div className='rounded-[22px] border border-[#293d32] bg-[#101c16] p-5 sm:p-6'>
-          <p className='text-sm font-semibold text-[#eff3e8]'>The little extras</p>
-          <p className='mt-1 text-xs text-[#99aa9d]'>Add tax and tip to get the full total.</p>
+        <div className='rounded-[22px] border border-blue-100 bg-white p-5 shadow-[0_8px_28px_rgba(37,99,235,0.05)] sm:p-6'>
+          <p className='text-sm font-semibold text-foreground'>The little extras</p>
+          <p className='mt-1 text-xs text-slate-500'>Add tax and tip to get the full total.</p>
           <div className='mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3'>
             <div>
-              <label htmlFor='bill-currency' className='mb-2 block text-xs text-[#aebdb2]'>Currency</label>
+              <label htmlFor='bill-currency' className='mb-2 block text-xs font-medium text-slate-600'>Currency</label>
               <select id='bill-currency' value={currency} onChange={(event) => setCurrency(event.currentTarget.value)} className={inputClass}>
-                {currencies.map((option) => <option key={option}>{option}</option>)}
+                {currencies.map((option) => <option key={option} value={option}>{option}</option>)}
               </select>
             </div>
             <div>
-              <label htmlFor='bill-tax' className='mb-2 block text-xs text-[#aebdb2]'>Tax (%)</label>
+              <label htmlFor='bill-tax' className='mb-2 block text-xs font-medium text-slate-600'>Tax (%)</label>
               <input id='bill-tax' type='number' min='0' max='100' step='0.1' value={taxPercent} onChange={(event) => setTaxPercent(event.currentTarget.value)} placeholder='0' className={inputClass} />
             </div>
             <div className='col-span-2 sm:col-span-1'>
-              <label htmlFor='bill-tip' className='mb-2 block text-xs text-[#aebdb2]'>Tip (%)</label>
+              <label htmlFor='bill-tip' className='mb-2 block text-xs font-medium text-slate-600'>Tip (%)</label>
               <div className='flex gap-2'>
                 <input id='bill-tip' type='number' min='0' max='100' step='1' value={tipPercent} onChange={(event) => setTipPercent(event.currentTarget.value)} className={inputClass} />
-                <button type='button' onClick={() => setTipPercent('0')} className='rounded-xl border border-[#30453a] px-3 text-xs text-[#aab8ad] transition hover:text-white'>No tip</button>
+                <button type='button' onClick={() => setTipPercent('0')} className='rounded-xl border border-blue-100 px-3 text-xs text-slate-600 transition hover:border-blue-300 hover:text-blue-700'>No tip</button>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <aside className='h-fit rounded-[22px] border border-[#394c36] bg-[#17251b] p-5 sm:p-6 lg:sticky lg:top-24'>
-        <p className='text-xs font-semibold uppercase tracking-[0.16em] text-[#a5b993]'>The grand total</p>
-        <p className='mt-2 text-4xl font-semibold tracking-tight text-[#e4f69f]'>{formatter.format(calculations.total)}</p>
-        <div className='mt-5 space-y-2.5 border-b border-[#334633] pb-4 text-sm'>
-          <div className='flex justify-between text-[#b3c0b1]'><span>Subtotal</span><span>{formatter.format(calculations.subtotal)}</span></div>
-          <div className='flex justify-between text-[#b3c0b1]'><span>Tax</span><span>{formatter.format(calculations.tax)}</span></div>
-          <div className='flex justify-between text-[#b3c0b1]'><span>Tip</span><span>{formatter.format(calculations.tip)}</span></div>
+      <aside className='h-fit rounded-[22px] border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-5 shadow-[0_12px_36px_rgba(37,99,235,0.08)] sm:p-6 lg:sticky lg:top-24'>
+        <p className='text-xs font-semibold uppercase tracking-[0.16em] text-blue-700'>The grand total</p>
+        <p className='mt-2 text-4xl font-semibold tracking-tight text-primary'>{formatter.format(calculations.total)}</p>
+        <div className='mt-5 space-y-2.5 border-b border-blue-100 pb-4 text-sm'>
+          <div className='flex justify-between text-slate-600'><span>Subtotal</span><span>{formatter.format(calculations.subtotal)}</span></div>
+          <div className='flex justify-between text-slate-600'><span>Tax</span><span>{formatter.format(calculations.tax)}</span></div>
+          <div className='flex justify-between text-slate-600'><span>Tip</span><span>{formatter.format(calculations.tip)}</span></div>
         </div>
         <div className='mt-4 flex items-center justify-between'>
-          <p className='text-sm font-semibold text-[#eff3e8]'>Everyone’s share</p>
-          <span className='text-xs text-[#98a897]'>{people.length} {people.length === 1 ? 'person' : 'people'}</span>
+          <p className='text-sm font-semibold text-foreground'>Everyone’s share</p>
+          <span className='text-xs text-slate-500'>{people.length} {people.length === 1 ? 'person' : 'people'}</span>
         </div>
         <div className='mt-3 space-y-2'>
           {calculations.shares.map((person) => {
             const settled = settledIds.includes(person.id)
             return (
-              <div key={person.id} className='flex items-center justify-between gap-3 rounded-xl border border-[#304233] bg-[#111d15]/65 px-3 py-2.5'>
-                <span className={`min-w-0 truncate text-sm ${settled ? 'text-[#899a89] line-through' : 'text-[#e7eee1]'}`}>{person.name || 'Guest'}</span>
+              <div key={person.id} className='flex items-center justify-between gap-3 rounded-xl border border-blue-100 bg-white px-3 py-2.5'>
+                <span className={`min-w-0 truncate text-sm ${settled ? 'text-slate-400 line-through' : 'text-slate-800'}`}>{person.name || 'Guest'}</span>
                 <div className='flex shrink-0 items-center gap-2'>
-                  <span className='text-sm font-semibold text-[#f3f5ec]'>{formatter.format(person.total)}</span>
+                  <span className='text-sm font-semibold text-slate-800'>{formatter.format(person.total)}</span>
                   <button
                     type='button'
                     aria-label={`Mark ${person.name || 'guest'} as ${settled ? 'unpaid' : 'paid'}`}
@@ -374,7 +367,7 @@ export default function Splitbills() {
                       )
                     }
                     className={`grid h-7 w-7 place-items-center rounded-full transition ${
-                      settled ? 'bg-[#d8f277] text-[#17210d]' : 'border border-[#405343] text-[#8fa18f] hover:border-[#d8f277]'
+                      settled ? 'bg-blue-600 text-white' : 'border border-blue-200 text-slate-400 hover:border-blue-500 hover:text-blue-600'
                     }`}
                   >
                     <Check size={14} />
@@ -384,12 +377,12 @@ export default function Splitbills() {
             )
           })}
         </div>
-        <button type='button' onClick={copyShares} className='mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#d8f277] px-4 text-sm font-semibold text-[#17210d] transition hover:bg-[#e4fb9a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d8f277]'>
+        <button type='button' onClick={copyShares} className='mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-blue-500 px-4 text-sm font-semibold text-white shadow-md shadow-blue-200 transition hover:from-blue-800 hover:to-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500'>
           <Copy size={16} />
           Copy the split
         </button>
-        {copyMessage && <p role='status' className='mt-3 text-center text-xs text-[#d3e2cf]'>{copyMessage}</p>}
-        <p className='mt-3 text-center text-[11px] leading-5 text-[#8fa18f]'>Tap the check to mark someone as settled.</p>
+        {copyMessage && <p role='status' className='mt-3 text-center text-xs text-blue-700'>{copyMessage}</p>}
+        <p className='mt-3 text-center text-[11px] leading-5 text-slate-500'>Tap the check to mark someone as settled.</p>
       </aside>
     </div>
   )

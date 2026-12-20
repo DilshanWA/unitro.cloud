@@ -2,10 +2,10 @@
 
 Unitro is a small, thoughtful toolkit for everyday tasks:
 
-- **Split a bill** by item or evenly, add tax and tip, and track who has settled.
+- **Split a bill** by item or evenly, choose a currency, add tax and tip, and track who has settled.
 - **Convert units** for cooking, length, weight, and temperature.
 - **Convert currencies** with the latest available exchange rates.
-- **Focus timer** with adjustable focus sessions and short or long breaks.
+- **Focus timer** with custom hour, minute, and second durations, plus short or long breaks.
 
 ## Getting Started
 

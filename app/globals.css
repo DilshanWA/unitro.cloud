@@ -1,28 +1,75 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  --background: #0a1510;
-  --foreground: #f3f5ec;
+  color-scheme: light;
+  --background: #F8FAFC;
+  --card: #FFFFFF;
+  --border: #DBEAFE;
+  --foreground: #0F172A;
+  --muted: #0F172A;
+  --primary: #2563EB;
+  --secondary: #4F46E5;
+  --accent: #06B6D4;
+  --hover: #2563EB;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-hover: var(--hover);
+  --color-blue-50: #EFF6FF;
+  --color-blue-100: #DBEAFE;
+  --color-blue-200: #BFDBFE;
+  --color-blue-300: #93C5FD;
+  --color-blue-400: #60A5FA;
+  --color-blue-500: #2563EB;
+  --color-blue-600: #2563EB;
+  --color-blue-700: #2563EB;
+  --color-blue-800: #1D4ED8;
+  --color-blue-900: #1E3A8A;
+  --color-slate-50: #F8FAFC;
+  --color-slate-100: #F1F5F9;
+  --color-slate-200: #E2E8F0;
+  --color-slate-300: #CBD5E1;
+  --color-slate-400: #0F172A;
+  --color-slate-500: #0F172A;
+  --color-slate-600: #0F172A;
+  --color-slate-700: #0F172A;
+  --color-slate-800: #0F172A;
+  --color-slate-900: #0F172A;
+  --color-sky-400: #38BDF8;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 50% -20%, rgba(84, 119, 68, 0.13), transparent 58%),
-    var(--background);
-  color: var(--foreground);
+  background: var(--background);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
 ::selection {
-  background: #d8f277;
-  color: #17210d;
+  background: #DBEAFE;
+  color: #0F172A;
 }
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline-color: var(--accent);
+}
+

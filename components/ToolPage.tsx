@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { LucideIcon } from 'lucide-react'
 import { ArrowLeft } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { PageHero } from '@/components/PageHero'
 
 type ToolPageProps = {
   eyebrow: string
@@ -13,20 +14,15 @@ type ToolPageProps = {
 
 export function ToolPage({ eyebrow, title, description, icon: Icon, children }: ToolPageProps) {
   return (
-    <main className='mx-auto w-full max-w-5xl px-5 pb-20 pt-8 sm:px-8 sm:pt-10'>
-      <Link href='/' className='inline-flex items-center gap-2 rounded-full text-sm text-[#9eafa3] transition hover:text-[#d8f277] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8f277]'>
-        <ArrowLeft size={16} />
-        All tools
-      </Link>
-      <header className='mb-7 mt-7 flex items-start gap-4 sm:mb-9'>
-        <div className='grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[#394c3e] bg-[#17271e] text-[#d8f277]'>
-          <Icon size={22} strokeWidth={1.8} />
-        </div>
-        <div>
-          <h1 className='mt-1 text-3xl font-semibold tracking-tight text-[#f3f5ec] sm:text-4xl'>{title}</h1>
-        </div>
-      </header>
-      {children}
+    <main className='w-full pb-20'>
+      <PageHero eyebrow={eyebrow} title={title} description={description} icon={Icon} />
+      <div className='mx-auto w-full max-w-6xl px-5 pt-6 sm:px-8 sm:pt-8'>
+        <Link href='/' className='inline-flex items-center gap-2 rounded-full text-sm font-medium text-slate-500 transition hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500'>
+          <ArrowLeft size={16} />
+          All tools
+        </Link>
+        <div className='mt-6'>{children}</div>
+      </div>
     </main>
   )
 }

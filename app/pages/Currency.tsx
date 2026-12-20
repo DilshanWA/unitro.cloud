@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Metadata } from 'next'
 import { ArrowDownUp, TrendingUp } from 'lucide-react'
+import CurrencyChartBox from "@/components/CurrencyChart";
+import CurrencyRateTrends from '@/components/CurrencyRateTrends'
 
 export const metadata: Metadata = {
   title: "Free Online currency Converter",
@@ -34,7 +36,7 @@ type RequestState = 'loading' | 'ready' | 'error'
 const rateCacheKey = 'unitro-world-currency-rates-v1'
 const rateCacheMaxAge = 24 * 60 * 60 * 1000
 const controlClass =
-  'h-12 w-full rounded-xl border border-[#30453a] bg-[#0d1913] px-3 text-sm text-[#f3f5ec] outline-none transition focus:border-[#a8cb6a]'
+  'h-12 w-full rounded-xl border border-blue-100 bg-white px-3 text-sm text-slate-800 outline-none transition focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100'
 
 function isCachedRates(value: unknown): value is CachedRates {
   if (
@@ -206,6 +208,9 @@ export default function Currency() {
         .map((code) => ({ code, name: currencyNames.of(code) ?? code })),
     [currencyNames, rates],
   )
+  const popularCurrencies = ['EUR', 'GBP', 'JPY', 'CAD', 'AUD', 'CHF'].filter(
+    (code) => code !== fromCurrency && rates?.[code],
+  )
 
   const swapCurrencies = () => {
     setFromCurrency(toCurrency)
@@ -213,23 +218,38 @@ export default function Currency() {
   }
 
   return (
-    <section className='mx-auto w-full max-w-2xl rounded-[24px] border border-[#293d32] bg-[#101c16] p-5 shadow-[0_24px_70px_rgba(0,0,0,0.2)] sm:p-7'>
+    <div className='mx-auto grid w-full max-w-6xl gap-5 lg:grid-cols-[minmax(0,1.00fr)_minmax(280px,1.00fr)]'>
+    <section className='w-full rounded-[24px] border border-blue-100 bg-white p-5 shadow-[0_24px_70px_rgba(37,99,235,0.10)] sm:p-7'>
       <div className='flex items-start justify-between gap-4'>
         <div>
-          <p className='text-sm font-semibold text-[#eff3e8]'>Quick conversion</p>
-          <p className='mt-1 text-xs text-[#99aa9d]'>
+          <p className='text-sm font-semibold text-slate-800'>Quick conversion</p>
+          <p className='mt-1 text-xs text-slate-500'>
             {rates ? `${currencyOptions.length} worldwide currencies · ` : 'Worldwide currencies · '}
             updated daily
           </p>
         </div>
-        <div className='grid h-10 w-10 place-items-center rounded-xl bg-[#342a20] text-[#f5d6bd]'>
-          <TrendingUp size={18} />
-        </div>
       </div>
 
-      <div className='mt-6'>
-        <label htmlFor='currency-amount' className='mb-2 block text-xs text-[#aebdb2]'>You have</label>
-        <div className='grid gap-2 sm:grid-cols-[1fr_180px]'>
+      <div className='relative mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:gap-x-10'>
+        <select
+          aria-label='Currency to convert from'
+          value={fromCurrency}
+          onChange={(event) => setFromCurrency(event.currentTarget.value)}
+          className={controlClass}
+        >
+          {currencyOptions.map(({ code, name }) => <option key={code} value={code}>{code} — {name}</option>)}
+        </select>
+        <select
+          aria-label='Currency to convert to'
+          value={toCurrency}
+          onChange={(event) => setToCurrency(event.currentTarget.value)}
+          className={controlClass}
+        >
+          {currencyOptions.map(({ code, name }) => <option key={code} value={code}>{code} — {name}</option>)}
+        </select>
+
+        <div className='min-w-0'>
+          <label htmlFor='currency-amount' className='mb-2 block text-xs font-medium text-slate-600'>You have</label>
           <input
             id='currency-amount'
             type='number'
@@ -237,68 +257,69 @@ export default function Currency() {
             step='any'
             value={amount}
             onChange={(event) => setAmount(event.currentTarget.value)}
-            className='h-14 w-full rounded-xl border border-[#30453a] bg-[#0d1913] px-4 text-2xl font-semibold text-[#f3f5ec] outline-none transition focus:border-[#a8cb6a]'
+            className='h-14 w-full rounded-xl border border-blue-100 bg-white px-3 text-xl font-semibold text-slate-800 outline-none transition focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100 sm:px-4 sm:text-2xl'
           />
-          <select
-            aria-label='Currency to convert from'
-            value={fromCurrency}
-            onChange={(event) => setFromCurrency(event.currentTarget.value)}
-            className={controlClass}
-          >
-            {currencyOptions.map(({ code, name }) => <option key={code} value={code}>{code} — {name}</option>)}
-          </select>
         </div>
-      </div>
 
-      <div className='my-3 flex justify-center'>
+        <div className='min-w-0'>
+          <label htmlFor='currency-result' className='mb-2 block text-xs font-medium text-slate-600 text-end'>You get</label>
+          <div
+            id='currency-result'
+            aria-live='polite'
+            className='flex h-14 items-center overflow-hidden rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white px-3 text-xl font-semibold text-[#0F172A] sm:px-4 sm:text-2xl'
+          >
+            <span className='truncate'>
+              {activeState === 'error'
+                ? '—'
+                : convertedAmount === null
+                  ? 'Enter an amount'
+                  : formatCurrency(convertedAmount, toCurrency)}
+            </span>
+          </div>
+        </div>
+
         <button
           type='button'
           onClick={swapCurrencies}
           aria-label='Swap currencies'
-          className='grid h-10 w-10 place-items-center rounded-full border border-[#30453a] bg-[#17251b] text-[#d8f277] transition hover:rotate-180 hover:border-[#d8f277] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d8f277]'
+          className='absolute left-1/2 top-[50%] z-10 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white bg-[#2563EB] text-white shadow-sm transition hover:rotate-180 hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]'
         >
           <ArrowDownUp size={17} />
         </button>
       </div>
 
-      <div>
-        <label htmlFor='currency-result' className='mb-2 block text-xs text-[#aebdb2]'>You get</label>
-        <div className='grid gap-2 sm:grid-cols-[1fr_180px]'>
-          <div
-            id='currency-result'
-            aria-live='polite'
-            className='flex h-14 items-center overflow-hidden rounded-xl border border-[#3b5439] bg-[#19271b] px-4 text-2xl font-semibold text-[#e4f69f]'
-          >
-            {activeState === 'error'
-              ? '—'
-              : convertedAmount === null
-                ? 'Enter an amount'
-                : formatCurrency(convertedAmount, toCurrency)}
-          </div>
-          <select
-            aria-label='Currency to convert to'
-            value={toCurrency}
-            onChange={(event) => setToCurrency(event.currentTarget.value)}
-            className={controlClass}
-          >
-            {currencyOptions.map(({ code, name }) => <option key={code} value={code}>{code} — {name}</option>)}
-          </select>
+      <div className='mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-blue-100 pt-4'>
+        <p aria-live='polite' className='text-xs text-slate-600'>
+          {activeState === 'loading' && 'Fetching the latest rate…'}
+          {activeState === 'ready' && activeRate !== null && (
+            <>1 {fromCurrency} = {numberFormatter.format(activeRate)} {toCurrency} <span className='text-slate-400'>· updated {activeDate}</span></>
+          )}
+          {activeState === 'error' && <span role='alert' className='text-rose-700'>Rate unavailable: {errorMessage}</span>}
+        </p>
+      </div>
+      <CurrencyRateTrends from={fromCurrency} />
+      {cacheNotice && <p role='status' className='mt-3 text-xs text-amber-700'>{cacheNotice}</p>}
+      <p className='mt-3 text-[11px] leading-5 text-slate-500'>
+        Indicative mid-market rate for a quick estimate. Your bank or card provider may use a different rate or add fees.{' '}
+      </p>
+      
+    </section>
+    <aside className='h-fit rounded-[24px] border border-blue-100 bg-white p-5 shadow-[0_24px_70px_rgba(37,99,235,0.08)] sm:p-6'>
+      <div className='flex items-start gap-3'>
+        <div>
+          <h2 className='text-sm font-semibold text-slate-800'>Popular exchange rates</h2>
+          <p className='mt-1 text-xs text-slate-500'>Quickly switch from {fromCurrency} to a popular currency.</p>
         </div>
       </div>
 
-      <div className='mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#293d32] pt-4'>
-        <p aria-live='polite' className='text-xs text-[#99aa9d]'>
-          {activeState === 'loading' && 'Fetching the latest rate…'}
-          {activeState === 'ready' && activeRate !== null && (
-            <>1 {fromCurrency} = {numberFormatter.format(activeRate)} {toCurrency} <span className='text-[#708176]'>· updated {activeDate}</span></>
-          )}
-          {activeState === 'error' && <span role='alert' className='text-[#f3a48b]'>Rate unavailable: {errorMessage}</span>}
-        </p>
+      <div className='mt-5 space-y-2'>
+        <CurrencyChartBox from={fromCurrency} to={toCurrency} />
       </div>
-      {cacheNotice && <p role='status' className='mt-3 text-xs text-[#f1c48f]'>{cacheNotice}</p>}
-      <p className='mt-3 text-[11px] leading-5 text-[#829187]'>
-        Indicative mid-market rate for a quick estimate. Your bank or card provider may use a different rate or add fees.{' '}
+
+      <p className='mt-4 border-t border-blue-100 pt-4 text-xs leading-5 text-slate-600'>
+        Rates are indicative estimates and may differ from the rate offered by your bank or card provider.
       </p>
-    </section>
+    </aside>
+    </div>
   )
 }

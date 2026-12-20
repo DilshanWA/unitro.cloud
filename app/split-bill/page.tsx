@@ -1,6 +1,13 @@
+import type { Metadata } from 'next'
 import { UsersRound } from 'lucide-react'
 import Splitbills from '@/app/pages/Splitbills'
 import { ToolPage } from '@/components/ToolPage'
+
+export const metadata: Metadata = {
+  title: 'Free Split Bill Calculator',
+  description: 'Easily split bills with friends and family using our free online bill splitter.',
+  alternates: { canonical: '/split-bill' },
+}
 
 export default function SplitBillPage() {
   return (
