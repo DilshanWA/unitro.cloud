@@ -6,7 +6,7 @@ import {
   ArrowLeftRight,
   Banknote
 } from 'lucide-react'
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: "Free Online Tools & Calculators",
@@ -25,7 +25,6 @@ const tools = [
     description: 'Make group dinners and shared plans feel effortless.',
     detail: 'ITEMIZED OR EVEN',
     icon: ReceiptText,
-    accent: 'from-primary to-secondary text-white',
     number: '01',
   },
   {
@@ -34,7 +33,6 @@ const tools = [
     description: 'Switch between everyday measurements in a snap.',
     detail: 'KITCHEN, LENGTH & MORE',
     icon: ArrowLeftRight,
-    accent: 'from-secondary to-accent text-white',
     number: '02',
   },
   {
@@ -43,7 +41,6 @@ const tools = [
     description: 'Check the latest exchange rate before you go.',
     detail: 'LIVE EXCHANGE RATES',
     icon: Banknote,
-    accent: 'from-primary to-secondary text-white',
     number: '03',
   },
   {
@@ -52,7 +49,6 @@ const tools = [
     description: 'Find your rhythm with a little time to focus.',
     detail: 'FOCUS & BREAKS',
     icon: Timer,
-    accent: 'from-secondary to-accent text-white',
     number: '04',
   },
 ]
@@ -85,35 +81,34 @@ export default function Home() {
       </section>
 
       <section aria-labelledby='tools-heading' className='mx-auto max-w-6xl px-5 pt-10 sm:px-8 sm:pt-12'>
-        <div className='mb-5 flex items-end justify-between gap-4'>
+        <div className='mb-6 flex flex-col gap-2 sm:mb-7 sm:flex-row sm:items-end sm:justify-between'>
           <div>
-            <h2 id='tools-heading' className='mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl'>What can we help with?</h2>
+            <h2 id='tools-heading' className='text-2xl font-semibold tracking-tight text-foreground sm:text-3xl'>What can we help with?</h2>
           </div>
+          <p className='max-w-sm text-sm leading-6 text-slate-600'>Simple tools for everyday tasks.</p>
         </div>
 
         <div className='grid gap-4 sm:grid-cols-2'>
-          {tools.map(({ href, title, description, detail, icon: Icon, accent, number }) => (
+          {tools.map(({ href, title, description, detail, icon: Icon, number }) => (
             <Link
               key={href}
               href={href}
-              className='group rounded-[24px] border border-blue-100 bg-white/90 p-5 shadow-[0_8px_28px_rgba(37,99,235,0.05)] transition duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_38px_rgba(37,99,235,0.11)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:p-6'
+              className='group flex min-h-44 items-start justify-between gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-200 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:p-6'
             >
-              <div className='flex items-start justify-between'>
-                <div className={`grid h-12 w-12 place-items-center rounded-2xl bg-[#2563EB] shadow-md shadow-blue-100`}>
-                  <Icon size={22} strokeWidth={1.8}  color='white'/>
-                </div>
-                <span className='text-xs font-medium tracking-[0.16em] text-slate-400'>{number}</span>
-              </div>
-              <div className='mt-7 flex items-center justify-between gap-4'>
-                <div>
-                  <p className='text-xl font-semibold text-foreground'>{title}</p>
-                  <p className='mt-2 max-w-sm text-sm leading-6 text-slate-600'>{description}</p>
-                </div>
-                <span className='grid h-9 w-9 shrink-0 place-items-center rounded-full border border-blue-100 text-blue-600 transition group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white'>
-                  <ArrowUpRight size={17} />
+              <div className='flex min-w-0 items-start gap-4'>
+                <span className='grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700'>
+                  <Icon size={19} strokeWidth={1.8} />
                 </span>
+                <div className='min-w-0'>
+                  <div className='flex flex-wrap items-center gap-x-2 gap-y-1'>
+                    <span className='text-xs font-medium text-[#94A3B8]'>{number}</span>
+                    <p className='text-lg font-semibold tracking-tight text-foreground'>{title}</p>
+                  </div>
+                  <p className='mt-2 text-sm leading-6 text-slate-600'>{description}</p>
+                  <p className='mt-4 text-[10px] font-semibold tracking-[0.14em] text-[#94A3B8]'>{detail}</p>
+                </div>
               </div>
-              <p className='mt-5 text-[10px] font-semibold tracking-[0.17em] text-slate-400'>{detail}</p>
+              <ArrowUpRight size={17} className='mt-1 shrink-0 text-[#94A3B8] transition group-hover:text-blue-600' />
             </Link>
           ))}
         </div>

@@ -63,8 +63,8 @@ export default function ContactPage() {
       title='Contact us'
       description='Have a question or an idea to make Unitro better? We’d love to hear it.'
     >
-      <section className='grid overflow-hidden rounded-[24px] border border-blue-100 bg-white shadow-[0_20px_60px_rgba(37,99,235,0.08)] md:grid-cols-[1.10fr_1.00fr]'>
-        <div className='flex flex-col justify-between bg-[#2562EB] from-blue-50  p-6 text-white sm:p-8'>
+      <section className='grid overflow-hidden rounded-[24px] border p-5 border-blue-100 bg-white shadow-[0_20px_60px_rgba(37,99,235,0.08)] md:grid-cols-[1.10fr_1.00fr] gap-6 sm:p-8'>
+        <div className='flex flex-col justify-between bg-[#2562EB] from-blue-50  p-6 text-white sm:p-8 rounded-[50px]'>
           <div>
             <div className='grid h-12 w-12 place-items-center rounded-2xl bg-white/15'>
               <MessageCircle aria-hidden='true' size={23} />

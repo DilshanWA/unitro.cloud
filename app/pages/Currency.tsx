@@ -307,8 +307,8 @@ export default function Currency() {
     <aside className='h-fit rounded-[24px] border border-blue-100 bg-white p-5 shadow-[0_24px_70px_rgba(37,99,235,0.08)] sm:p-6'>
       <div className='flex items-start gap-3'>
         <div>
-          <h2 className='text-sm font-semibold text-slate-800'>Popular exchange rates</h2>
-          <p className='mt-1 text-xs text-slate-500'>Quickly switch from {fromCurrency} to a popular currency.</p>
+          <h2 className='text-sm font-semibold text-slate-800'>Currency Insights</h2>
+          <p className='mt-1 text-xs text-slate-500'>Explore the latest trends and insights for your selected currencies.</p>
         </div>
       </div>
 
