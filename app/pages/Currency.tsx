@@ -36,7 +36,7 @@ type RequestState = 'loading' | 'ready' | 'error'
 const rateCacheKey = 'unitro-world-currency-rates-v1'
 const rateCacheMaxAge = 24 * 60 * 60 * 1000
 const controlClass =
-  'h-12 w-full rounded-xl border border-blue-100 bg-white px-3 text-sm text-slate-800 outline-none transition focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100'
+  'h-12 w-full rounded-xl border border-blue-100 bg-card px-3 text-sm text-slate-800 outline-none transition focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100'
 
 function isCachedRates(value: unknown): value is CachedRates {
   if (
@@ -219,7 +219,7 @@ export default function Currency() {
 
   return (
     <div className='mx-auto grid w-full max-w-6xl gap-5 lg:grid-cols-[minmax(0,1.00fr)_minmax(280px,1.00fr)]'>
-    <section className='w-full rounded-[24px] border border-blue-100 bg-white p-5 shadow-[0_24px_70px_rgba(37,99,235,0.10)] sm:p-7'>
+    <section className='w-full rounded-[24px] border border-blue-100 bg-card p-5 shadow-[0_24px_70px_rgba(0,0,0,0.2)] sm:p-7'>
       <div className='flex items-start justify-between gap-4'>
         <div>
           <p className='text-sm font-semibold text-slate-800'>Quick conversion</p>
@@ -257,7 +257,7 @@ export default function Currency() {
             step='any'
             value={amount}
             onChange={(event) => setAmount(event.currentTarget.value)}
-            className='h-14 w-full rounded-xl border border-blue-100 bg-white px-3 text-xl font-semibold text-slate-800 outline-none transition focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100 sm:px-4 sm:text-2xl'
+            className='h-14 w-full rounded-xl border border-blue-100 bg-card px-3 text-xl font-semibold text-slate-800 outline-none transition focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100 sm:px-4 sm:text-2xl'
           />
         </div>
 
@@ -266,7 +266,7 @@ export default function Currency() {
           <div
             id='currency-result'
             aria-live='polite'
-            className='flex h-14 items-center overflow-hidden rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white px-3 text-xl font-semibold text-[#0F172A] sm:px-4 sm:text-2xl'
+            className='flex h-14 items-center overflow-hidden rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 to-card px-3 text-xl font-semibold text-foreground sm:px-4 sm:text-2xl'
           >
             <span className='truncate'>
               {activeState === 'error'
@@ -282,7 +282,7 @@ export default function Currency() {
           type='button'
           onClick={swapCurrencies}
           aria-label='Swap currencies'
-          className='absolute left-1/2 top-[50%] z-10 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white bg-[#2563EB] text-white shadow-sm transition hover:rotate-180 hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]'
+          className='absolute left-1/2 top-[50%] z-10 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-blue-200 bg-[#2563EB] text-white shadow-sm transition hover:rotate-180 hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]'
         >
           <ArrowDownUp size={17} />
         </button>
@@ -294,17 +294,17 @@ export default function Currency() {
           {activeState === 'ready' && activeRate !== null && (
             <>1 {fromCurrency} = {numberFormatter.format(activeRate)} {toCurrency} <span className='text-slate-400'>· updated {activeDate}</span></>
           )}
-          {activeState === 'error' && <span role='alert' className='text-rose-700'>Rate unavailable: {errorMessage}</span>}
+          {activeState === 'error' && <span role='alert' className='text-rose-300'>Rate unavailable: {errorMessage}</span>}
         </p>
       </div>
       <CurrencyRateTrends from={fromCurrency} />
-      {cacheNotice && <p role='status' className='mt-3 text-xs text-amber-700'>{cacheNotice}</p>}
+      {cacheNotice && <p role='status' className='mt-3 text-xs text-amber-300'>{cacheNotice}</p>}
       <p className='mt-3 text-[11px] leading-5 text-slate-500'>
         Indicative mid-market rate for a quick estimate. Your bank or card provider may use a different rate or add fees.{' '}
       </p>
       
     </section>
-    <aside className='h-fit rounded-[24px] border border-blue-100 bg-white p-5 shadow-[0_24px_70px_rgba(37,99,235,0.08)] sm:p-6'>
+    <aside className='h-fit rounded-[24px] border border-blue-100 bg-card p-5 shadow-[0_24px_70px_rgba(0,0,0,0.2)] sm:p-6'>
       <div className='flex items-start gap-3'>
         <div>
           <h2 className='text-sm font-semibold text-slate-800'>Currency Insights</h2>

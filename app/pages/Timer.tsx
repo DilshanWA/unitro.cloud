@@ -109,7 +109,7 @@ export default function TimerTool() {
   }
 
   return (
-    <section className='mx-auto grid w-full max-w-4xl overflow-hidden rounded-[24px] border border-blue-100 bg-white shadow-[0_24px_70px_rgba(37,99,235,0.1)] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]'>
+    <section className='mx-auto grid w-full max-w-4xl overflow-hidden rounded-[24px] border border-blue-100 bg-card shadow-[0_24px_70px_rgba(0,0,0,0.2)] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]'>
       <div className='order-2 border-t border-blue-100 p-5 sm:p-8 md:order-1 md:border-r md:border-t-0'>
         <p className='text-sm font-semibold text-foreground'>Choose your rhythm</p>
         <p className='mt-1 text-xs leading-5 text-slate-500'>Switch between focused work and a restorative break.</p>
@@ -121,7 +121,7 @@ export default function TimerTool() {
               onClick={() => selectMode(id)}
               aria-pressed={mode === id}
               className={`min-h-10 rounded-xl px-2 text-xs font-medium transition sm:text-sm ${
-                mode === id ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-blue-700'
+                mode === id ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-blue-400'
               }`}
             >
               {label}
@@ -136,7 +136,7 @@ export default function TimerTool() {
                 <p className='text-sm font-semibold text-foreground'>Focus duration</p>
                 <p className='mt-1 text-xs text-slate-500'>Set hours, minutes, and seconds.</p>
               </div>
-              <span className='text-xs font-medium text-blue-700'>Custom</span>
+              <span className='text-xs font-medium text-blue-400'>Custom</span>
             </div>
             <div className='mt-4 grid grid-cols-3 gap-2 sm:gap-3'>
               {timePartOptions.map(({ id, label, max }) => (
@@ -152,7 +152,7 @@ export default function TimerTool() {
                     value={timeParts[id]}
                     onChange={(event) => updateTimePart(id, event.currentTarget.value)}
                     disabled={isRunning}
-                    className='h-11 w-full rounded-xl border border-blue-100 bg-white px-2 text-center text-sm font-semibold text-slate-800 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50 disabled:text-slate-400'
+                    className='h-11 w-full rounded-xl border border-blue-100 bg-card px-2 text-center text-sm font-semibold text-slate-800 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50 disabled:text-slate-400'
                   />
                 </div>
               ))}
@@ -166,7 +166,7 @@ export default function TimerTool() {
                     type='button'
                     onClick={() => setFocusPreset(minutes)}
                     disabled={isRunning}
-                    className='rounded-full border border-blue-100 px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50'
+                    className='rounded-full border border-blue-100 px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-400 disabled:cursor-not-allowed disabled:opacity-50'
                   >
                     {minutes} min
                   </button>
@@ -174,7 +174,7 @@ export default function TimerTool() {
               </div>
             </div>
             {durationSeconds === 0 && (
-              <p role='status' className='mt-3 text-xs text-amber-700'>Set at least one second to start the timer.</p>
+              <p role='status' className='mt-3 text-xs text-amber-300'>Set at least one second to start the timer.</p>
             )}
           </div>
         ) : (
@@ -194,12 +194,12 @@ export default function TimerTool() {
       </div>
 
       <div className='order-1 flex min-w-0 flex-col items-center justify-center px-5 py-8 text-center sm:px-8 sm:py-10 md:order-2 md:px-6'>
-        <p className='text-xs font-semibold uppercase tracking-[0.18em] text-blue-700'>
+        <p className='text-xs font-semibold uppercase tracking-[0.18em] text-blue-400'>
           {mode === 'focus' ? 'One thing at a time' : 'You’ve earned a little pause'}
         </p>
         <div className='relative mt-5 grid h-[min(68vw,280px)] w-[min(68vw,280px)] place-items-center md:h-[280px] md:w-[280px]'>
           <svg aria-hidden='true' className='absolute inset-0 -rotate-90' viewBox='0 0 220 220'>
-            <circle cx='110' cy='110' r='94' fill='none' stroke='#DBEAFE' strokeWidth='5' />
+            <circle cx='110' cy='110' r='94' fill='none' stroke='#26313e' strokeWidth='5' />
             <circle
               cx='110'
               cy='110'
@@ -244,7 +244,7 @@ export default function TimerTool() {
           </button>
         </div>
         {finished && (
-          <p role='status' className='mt-5 max-w-sm text-sm font-medium text-blue-700'>
+          <p role='status' className='mt-5 max-w-sm text-sm font-medium text-blue-400'>
             {mode === 'focus' ? 'Lovely work. Take a moment to reset.' : 'Break time is over. Ready to get back to it?'}
           </p>
         )}

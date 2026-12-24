@@ -38,7 +38,7 @@ export default function FaqPage() {
     >
       <div className='space-y-3'>
         {questions.map(({ question, answer }) => (
-          <details key={question} className='group rounded-2xl border border-blue-100 bg-white p-5'>
+          <details key={question} className='group rounded-2xl border border-blue-100 bg-card p-5'>
             <summary className='cursor-pointer list-none pr-6 text-sm font-semibold text-foreground marker:hidden'>
               {question}
               <span aria-hidden='true' className='float-right text-blue-600 transition group-open:rotate-45'>+</span>

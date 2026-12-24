@@ -75,23 +75,23 @@ export default function CurrencyChart({
   }, [from, to, days]);
 
   return (
-    <div className='rounded-2xl border border-blue-100 bg-white p-4 shadow-[0_12px_36px_rgba(37,99,235,0.07)]'>
-    <h2 className='text-lg font-semibold text-[#0F172A]'>
+    <div className='rounded-2xl border border-blue-100 bg-card p-4 shadow-[0_12px_36px_rgba(0,0,0,0.18)]'>
+    <h2 className='text-lg font-semibold text-foreground'>
         {from} to {to} Exchange Rate
       </h2>
 
-    <p className='mb-4 text-sm text-[#0F172A]'>
+    <p className='mb-4 text-sm text-slate-600'>
         Historical exchange rates
       </p>
 
       {loading ? (
       <div className='h-[300px] animate-pulse rounded-lg bg-slate-100' />
       ) : error ? (
-      <p role='alert' className='py-20 text-center text-[#0F172A]'>
+      <p role='alert' className='py-20 text-center text-foreground'>
           {error}
         </p>
       ) : data.length === 0 ? (
-      <p className='py-20 text-center text-[#0F172A]'>
+      <p className='py-20 text-center text-foreground'>
           No historical data available.
         </p>
       ) : (
@@ -122,7 +122,7 @@ export default function CurrencyChart({
               dataKey="date"
               axisLine={false}
               tickLine={false}
-              tick={{ fontSize: 11, fill: '#0F172A' }}
+              tick={{ fontSize: 11, fill: '#b8c4d1' }}
               tickFormatter={(date) =>
                 new Date(date).toLocaleDateString("en-US", {
                   month: "short",
@@ -136,20 +136,20 @@ export default function CurrencyChart({
               domain={["auto", "auto"]}
               axisLine={false}
               tickLine={false}
-              tick={{ fontSize: 11, fill: '#0F172A' }}
+              tick={{ fontSize: 11, fill: '#b8c4d1' }}
               width={60}
             />
 
             <Tooltip
               contentStyle={{
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #DBEAFE',
+                backgroundColor: '#10151d',
+                border: '1px solid #26313e',
                 borderRadius: '8px',
-                color: '#0F172A',
+                color: '#f4f7fb',
                 boxShadow: '0 8px 24px rgba(37, 99, 235, 0.12)',
               }}
-              itemStyle={{ color: '#0F172A' }}
-              labelStyle={{ color: '#0F172A' }}
+              itemStyle={{ color: '#f4f7fb' }}
+              labelStyle={{ color: '#b8c4d1' }}
               formatter={(value) => [
                 `${Number(value).toFixed(4)} ${to}`,
                 "Exchange rate",
@@ -181,7 +181,7 @@ export default function CurrencyChart({
             className={`rounded-md border px-3 py-1.5 text-[5] font-medium transition-colors ${
                 days === period.days
                 ? "border-blue-600 bg-blue-600 !text-white"
-                : "border-gray-300 bg-white !text-black hover:bg-gray-100"
+                : "border-blue-100 bg-slate-50 !text-slate-700 hover:bg-blue-50"
             }`}
             >
             {period.label}

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: 'Terms for using Unitro tools and information.',
 }
 
-const sectionClass = 'rounded-2xl border border-blue-100 bg-white p-5 sm:p-6'
+const sectionClass = 'rounded-2xl border border-blue-100 bg-card p-5 sm:p-6'
 
 export default function TermsPage() {
   return (
@@ -37,7 +37,7 @@ export default function TermsPage() {
       <section className={sectionClass}>
         <h2 className='text-base font-semibold text-foreground'>Questions?</h2>
         <p className='mt-2 text-sm leading-6 text-slate-600'>
-          Visit the <Link href='/contact' className='font-medium text-blue-700 underline decoration-blue-200 underline-offset-2 hover:text-blue-900'>Contact us</Link> page to send a message.
+          Visit the <Link href='/contact' className='font-medium text-blue-400 underline decoration-blue-200 underline-offset-2 hover:text-blue-300'>Contact us</Link> page to send a message.
         </p>
       </section>
     </ContentPage>

@@ -44,7 +44,7 @@ type Unit = MeasurementUnit | (typeof temperatureUnits)[number]
 
 const formatNumber = (value: number) => Number(value.toFixed(8)).toString()
 const controlClass =
-  'h-12 w-full appearance-none rounded-xl border border-blue-100 bg-white px-3 pr-9 text-sm text-slate-800 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100'
+  'h-12 w-full appearance-none rounded-xl border border-blue-100 bg-card px-3 pr-9 text-sm text-slate-800 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100'
 const referenceConversions: Record<Category, { amount: number; from: Unit; to: Unit }[]> = {
   Cooking: [
     { amount: 1, from: 'teaspoon', to: 'milliliter' },
@@ -134,7 +134,7 @@ export default function Convert() {
 
   return (
     <div className='grid w-full gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.75fr)]'>
-    <section className='w-full rounded-[24px] border border-blue-100 bg-white p-5 shadow-[0_24px_70px_rgba(37,99,235,0.1)] sm:p-7'>
+    <section className='w-full rounded-[24px] border border-blue-100 bg-card p-5 shadow-[0_24px_70px_rgba(0,0,0,0.2)] sm:p-7'>
       <div>
         <label htmlFor='measurement-category' className='mb-2 block text-xs font-medium text-slate-600'>Convert</label>
         <div className='relative'>
@@ -163,7 +163,7 @@ export default function Convert() {
             setAmount(event.currentTarget.value)
             setCopyMessage('Tap the result to copy')
           }}
-          className='h-16 w-full rounded-xl border border-blue-100 bg-white px-4 text-2xl font-semibold text-slate-800 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100'
+          className='h-16 w-full rounded-xl border border-blue-100 bg-card px-4 text-2xl font-semibold text-slate-800 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100'
         />
       </div>
 
@@ -185,7 +185,7 @@ export default function Convert() {
             setCopyMessage('Tap the result to copy')
           }}
           aria-label='Swap units'
-          className='grid h-11 w-11 place-items-center rounded-xl border border-blue-100 bg-white text-blue-600 transition hover:border-blue-300 hover:bg-blue-50'
+          className='grid h-11 w-11 place-items-center rounded-xl border border-blue-100 bg-card text-blue-400 transition hover:border-blue-300 hover:bg-blue-50'
         >
           <ArrowDownUp size={17} />
         </button>
@@ -217,7 +217,7 @@ export default function Convert() {
       </button>
       <p className='mt-4 text-[11px] leading-5 text-slate-500'>Cooking measures use US customary volume. Results are rounded for readability.</p>
     </section>
-    <aside className='h-fit rounded-[24px] border border-blue-100 bg-white p-5 shadow-[0_24px_70px_rgba(37,99,235,0.08)] sm:p-6'>
+    <aside className='h-fit rounded-[24px] border border-blue-100 bg-card p-5 shadow-[0_24px_70px_rgba(0,0,0,0.2)] sm:p-6'>
       <div className='flex items-center gap-3'>
         <div className='grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#4F46E5] text-white'>
           <ArrowDownUp size={18} />

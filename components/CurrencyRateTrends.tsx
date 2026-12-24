@@ -110,10 +110,10 @@ export default function CurrencyRateTrends({ from }: Props) {
   return (
     <section aria-labelledby='currency-trends-heading' className='mt-5 border-t border-blue-100 pt-5'>
       <div className='mb-3'>
-        <h2 id='currency-trends-heading' className='text-sm font-semibold text-[#0F172A]'>
+        <h2 id='currency-trends-heading' className='text-sm font-semibold text-foreground'>
           Quick exchange rate trends
         </h2>
-        <p className='mt-1 text-xs text-[#0F172A]'>
+        <p className='mt-1 text-xs text-slate-600'>
           Popular currencies over the last 30 days
         </p>
       </div>
@@ -127,7 +127,7 @@ export default function CurrencyRateTrends({ from }: Props) {
       )}
 
       {requestState === 'error' && (
-        <p role='alert' className='rounded-xl bg-slate-50 p-3 text-sm text-[#0F172A]'>
+        <p role='alert' className='rounded-xl bg-slate-50 p-3 text-sm text-slate-600'>
           {errorMessage}
         </p>
       )}
@@ -143,7 +143,7 @@ export default function CurrencyRateTrends({ from }: Props) {
             return (
               <div key={currency} className='rounded-xl border border-blue-100 bg-slate-50 p-3'>
                 <div className='flex items-center justify-between gap-2'>
-                  <span className='text-sm font-semibold text-[#0F172A]'>{currency}</span>
+                  <span className='text-sm font-semibold text-foreground'>{currency}</span>
                   <svg
                     aria-label={`${change >= 0 ? 'Up' : 'Down'} ${Math.abs(change).toFixed(2)} percent over 30 days`}
                     role='img'
@@ -160,7 +160,7 @@ export default function CurrencyRateTrends({ from }: Props) {
                     />
                   </svg>
                 </div>
-                <p className='mt-1 text-xs text-[#0F172A]'>
+                <p className='mt-1 text-xs text-slate-600'>
                   1 {from} = {rateFormatter.format(latestRate)} {currency}
                 </p>
                 <p className='mt-1 text-xs font-medium' style={{ color }}>

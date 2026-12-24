@@ -63,8 +63,8 @@ export default function ContactPage() {
       title='Contact us'
       description='Have a question or an idea to make Unitro better? We’d love to hear it.'
     >
-      <section className='grid overflow-hidden rounded-[24px] border p-5 border-blue-100 bg-white shadow-[0_20px_60px_rgba(37,99,235,0.08)] md:grid-cols-[1.10fr_1.00fr] gap-6 sm:p-8'>
-        <div className='flex flex-col justify-between bg-[#2562EB] from-blue-50  p-6 text-white sm:p-8 rounded-[50px]'>
+      <section className='grid overflow-hidden rounded-[24px] border border-blue-100 bg-card p-5 shadow-[0_20px_60px_rgba(0,0,0,0.2)] md:grid-cols-[1.10fr_1.00fr] gap-6 sm:p-8'>
+        <div className='flex flex-col justify-between rounded-[22px] border border-white/10 bg-gradient-to-br from-[#17273a] to-[#0b1017] p-6 text-white sm:p-8'>
           <div>
             <div className='grid h-12 w-12 place-items-center rounded-2xl bg-white/15'>
               <MessageCircle aria-hidden='true' size={23} />
@@ -106,7 +106,7 @@ export default function ContactPage() {
                   maxLength={100}
                   placeholder='Your name'
                   required
-                  className='mt-2 h-12 w-full rounded-xl border border-blue-100 bg-white px-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100'
+                  className='mt-2 h-12 w-full rounded-xl border border-blue-100 bg-card px-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100'
                 />
               </label>
               <label className='block text-sm font-medium text-foreground' htmlFor='contact-email'>
@@ -121,7 +121,7 @@ export default function ContactPage() {
                   maxLength={254}
                   placeholder='you@example.com'
                   required
-                  className='mt-2 h-12 w-full rounded-xl border border-blue-100 bg-white px-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100'
+                  className='mt-2 h-12 w-full rounded-xl border border-blue-100 bg-card px-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100'
                 />
               </label>
               <label className='block text-sm font-medium text-foreground' htmlFor='contact-message'>
@@ -136,7 +136,7 @@ export default function ContactPage() {
                   maxLength={5000}
                   placeholder='How can we help?'
                   required
-                  className='mt-2 w-full resize-y rounded-xl border border-blue-100 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100'
+                  className='mt-2 w-full resize-y rounded-xl border border-blue-100 bg-card px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100'
                 />
                 <span className='mt-1 block text-right text-xs text-slate-500'>{formData.message.length}/5000</span>
               </label>
@@ -152,7 +152,7 @@ export default function ContactPage() {
                 {contactStatus.message && (
                   <p
                     aria-live='polite'
-                    className={`text-sm ${contactStatus.type === 'error' ? 'text-rose-700' : 'text-blue-700'}`}
+                    className={`text-sm ${contactStatus.type === 'error' ? 'text-rose-300' : 'text-blue-400'}`}
                     role={contactStatus.type === 'error' ? 'alert' : 'status'}
                   >
                     {contactStatus.message}

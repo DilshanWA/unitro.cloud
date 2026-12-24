@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: 'How Unitro handles information when you use its tools.',
 }
 
-const sectionClass = 'rounded-2xl border border-blue-100 bg-white p-5 sm:p-6'
+const sectionClass = 'rounded-2xl border border-blue-100 bg-card p-5 sm:p-6'
 
 export default function PrivacyPage() {
   return (
@@ -31,7 +31,7 @@ export default function PrivacyPage() {
         <h2 className='text-base font-semibold text-foreground'>Site analytics</h2>
         <p className='mt-2 text-sm leading-6 text-slate-600'>
           Unitro includes Vercel Analytics to understand general site usage. Vercel may process technical or usage information as described in its{' '}
-          <a href='https://vercel.com/legal/privacy-policy' className='font-medium text-blue-700 underline decoration-blue-200 underline-offset-2 hover:text-blue-900'>
+          <a href='https://vercel.com/legal/privacy-policy' className='font-medium text-blue-400 underline decoration-blue-200 underline-offset-2 hover:text-blue-300'>
             privacy policy
           </a>.
         </p>

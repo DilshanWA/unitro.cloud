@@ -28,7 +28,7 @@ export default function AboutPage() {
       title='Small tools for everyday moments.'
       description='Unitro brings a few handy calculators and utilities together in one simple place.'
     >
-      <section className='mb-4 rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-5 sm:p-6'>
+      <section className='mb-4 rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-card p-5 sm:p-6'>
         <h2 className='text-base font-semibold text-foreground'>Our mission</h2>
         <p className='mt-2 max-w-2xl text-sm leading-6 text-slate-600'>
           Our mission is to make everyday tasks easier with free, straightforward tools anyone can use, without unnecessary steps or sign-ups.
@@ -36,7 +36,7 @@ export default function AboutPage() {
       </section>
       <div className='grid gap-3 sm:grid-cols-3'>
         {principles.map(({ title, description }) => (
-          <section key={title} className='rounded-2xl border border-blue-100 bg-white p-5'>
+          <section key={title} className='rounded-2xl border border-blue-100 bg-card p-5'>
             <h2 className='text-sm font-semibold text-foreground'>{title}</h2>
             <p className='mt-2 text-sm leading-6 text-slate-600'>{description}</p>
           </section>
